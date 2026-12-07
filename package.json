@@ -1,0 +1,30 @@
+{
+  "dependencies": {
+    "drizzle-orm": "0.45.2",
+    "react": "19.2.5",
+    "react-dom": "19.2.5"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "4.20251205.0",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "tailwindcss": "4.1.13",
+    "typescript": "5.6.3",
+    "wrangler": "4.6.0",
+    "@types/bun": "1.4.2",
+    "@tailwindcss/cli": "4.1.13"
+  },
+  "name": "1minsoup",
+  "packageManager": "bun@1.4.4",
+  "private": true,
+  "scripts": {
+    "build": "bun run build:client && bun run prerender",
+    "build:client": "bun scripts/build-client.ts",
+    "db:migrate:local": "bun x wrangler d1 migrations apply 1minsoup-confessions --local",
+    "db:migrate:remote": "bun x wrangler d1 migrations apply 1minsoup-confessions --remote",
+    "deploy": "bun run build && bun x wrangler deploy",
+    "prerender": "bun scripts/prerender.ts",
+    "typecheck": "bun x tsc --noEmit -p tsconfig.json"
+  },
+  "type": "module"
+}
