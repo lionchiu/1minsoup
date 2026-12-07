@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fbf5ea" />
+    <meta
+      name="description"
+      content="每日一分鐘，畀返工攰到冇電嘅你：一碗文字版廣東話心靈雞湯，同一個肯聽你講嘢嘅樹窿。陪伴同鼓勵，唔係治療。"
+    />
+    <link rel="icon" type="image/webp" href="/icon.webp" />
+    <link rel="stylesheet" href="/theme.css" />
+    <title>1分鐘心靈樹窿 — 每日一分鐘廣東話心靈雞湯</title>
+    <script type="module" src="/main.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <!--
+      The React app above renders the full site. This <noscript> block is
+      the no-JS fallback: the 7 episode pages at /soup/day-1/ … /soup/day-7/
+      carry the full episode text as plain HTML for search engines and
+      readers without JavaScript. The build script (scripts/prerender.ts)
+      injects the episode link list here in the built dist/index.html.
+    -->
+    <noscript>
+      <main>
+        <h1>1分鐘心靈樹窿</h1>
+        <p>
+          每日一分鐘，畀返工攰到冇電嘅你：一碗文字版心靈雞湯，同一個肯聽你講嘢嘅樹窿。
+        </p>
+        <p>呢個網站需要 JavaScript 先用到樹窿；雞湯全文喺下面嘅連結：</p>
+        <!-- noscript-episode-links -->
+      </main>
+    </noscript>
+  </body>
+</html>
