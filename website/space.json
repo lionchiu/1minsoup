@@ -1,0 +1,9 @@
+{
+  "description": "A website called 1分鐘心靈樹窿 where Hong Kong office workers read a daily one-minute Cantonese text chicken soup for the soul, and anonymously pour out their worries into a tree hole that answers back with warm, emotionally supportive AI replies in Cantonese.",
+  "entry": "client/dist/index.html",
+  "managedCronJobs": [],
+  "name": "1分鐘心靈樹窿",
+  "platformVersion": 31,
+  "runtime": "typescript",
+  "slug": "1fen-zhong-xin-ling-shu-long"
+}
