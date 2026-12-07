@@ -1,24 +1,26 @@
 # 1分鐘心靈樹窿 — Cloudflare Worker + Static Assets.
 #
-# Deploy (after the DNS step in README.md):
-#   bunx wrangler d1 create 1minsoup-confessions   # then paste the id below
-#   bunx wrangler d1 migrations apply 1minsoup-confessions --remote
+# Deploy:
+#   bun run db:migrate:remote
 #   bunx wrangler secret put OWNER_PIN
-#   bun run build && bunx wrangler deploy
-#
-# Do NOT fill in database_id here until the D1 database exists.
-# The custom domain is NOT configured here yet: the zone
-# 1minsoup.com is still pending (nameservers at Spaceship).
-# Once it is active, add:
-#   routes = [{ pattern = "1minsoup.com", custom_domain = true },
-#             { pattern = "www.1minsoup.com", custom_domain = true }]
+#   bun run deploy
 
 name = "1minsoup"
 main = "src/index.ts"
-compatibility_date = "2026-12-01"
+compatibility_date = "2026-12-07"
+
+routes = [
+  { pattern = "1minsoup.com", custom_domain = true },
+  { pattern = "www.1minsoup.com", custom_domain = true },
+]
 
 # D1 migrations live in drizzle/ (from the original project).
-migrations_dir = "drizzle"
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
 
 [assets]
 directory = "./dist"
@@ -30,4 +32,5 @@ binding = "AI"
 [[d1_databases]]
 binding = "DB"
 database_name = "1minsoup-confessions"
-database_id = "REPLACE_WITH_D1_ID"
+database_id = "c95f5df0-97e0-4e4a-9d37-12ec00715b67"
+migrations_dir = "drizzle"
